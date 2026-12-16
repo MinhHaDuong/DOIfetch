@@ -1,0 +1,23 @@
+%erg 0.1
+Title: Move the venv to Python 3.14 before October 2027
+Created: 2026-12-16
+Author: MinhHaDuong
+
+--- log ---
+2026-12-16T14:12Z MinhHaDuong created
+2026-12-16T14:12Z MinhHaDuong filed from padme 0135
+
+--- body ---
+## Context
+Python 3.11 reaches end of life in October 2027. This project's venv
+(`.venv`, read from `pyvenv.cfg` on 2026-12-16) runs Python 3.11 on a
+uv-managed interpreter. The padme Python policy
+(`design/2026-12-16-cache-and-python-policy.md` § Python policy in the padme
+repository) makes 3.14 the default and retires 3.11 and 3.13; each project
+moves when next touched, with a deadline of 2027-10. Tracker: padme 0135.
+
+## Exit criteria
+- [ ] The venv is recreated on managed Python 3.14 (`uv venv --python 3.14`, or `uv sync` after the pin below).
+- [ ] `.python-version` and `requires-python` name 3.14 (or a range that includes it); `uv.lock` is regenerated and committed.
+- [ ] The project's own test or check command passes on 3.14.
+- [ ] A dependency that has no 3.14 support is recorded here as an exception with its reason, and padme 0135 is told through its tickets.
