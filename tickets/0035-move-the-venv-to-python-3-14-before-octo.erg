@@ -6,6 +6,7 @@ Author: MinhHaDuong
 --- log ---
 2026-12-16T14:12Z MinhHaDuong created
 2026-12-16T14:12Z MinhHaDuong filed from padme 0135
+2026-12-17T07:23Z MinhHaDuong accepted DOIfetch owns its development environment. The primary pyvenv.cfg confirms 3.11 and uv resolves 3.14.7. No overlapping ticket, recent change, or open PR found. The uv rule and prior 3.14 tests fit this request. Keep the published >=3.10 range and regenerate the lock without upgrading dependencies.
 
 --- body ---
 ## Context
